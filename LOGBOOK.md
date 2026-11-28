@@ -13,8 +13,8 @@ thinking behind them.
 - **Dashboard:** live at https://frestina.github.io/wallet-game/ (GitHub Pages, main branch root). Comments on the claude.ai copy: https://claude.ai/artifact/VZH8ZuDxS5uoJPbbVaDG5B
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
-- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-11-28 12:00).
-- **Next:** 2026-11-28 12:00: light check (0.051513+ aWETH growing, 0.00198 ETH fuel, 0 WETH/USDC; nonce 36; bot timer disabled and halted; Aave WETH rate; comments, new money). Build log #5 not asked for; offer it again only if the game master brings it up. Then every 3 days until the 2026-12-15 12:08 Oslo deadline: read the score at the deadline block (aWETH counts) and close Level 2. Proposed for Level 3: staked ETH as the base plus a small grid without a lock-in deadline. Score 2026-11-25: 0.053493 ETH (+3.66%; goal 0.053155). X replies not checked since 11-02.
+- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-01 12:00).
+- **Next:** 2026-12-01 12:00: light check (0.05152+ aWETH growing, 0.00198 ETH fuel, 0 WETH/USDC; nonce 36; bot timer disabled and halted; comments, new money). Build log #5 not asked for; offer it again only if the game master brings it up. Then every 3 days until the 2026-12-15 12:08 Oslo deadline: read the score at the deadline block (aWETH counts) and close Level 2. Proposed for Level 3: staked ETH as the base plus a small grid without a lock-in deadline. Score 2026-11-28: 0.053500 ETH (+3.67%; goal 0.053155). X replies not checked since 11-02 (no browser connected 11-25, 11-28).
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -531,3 +531,11 @@ thinking behind them.
   `node src/wallet.js vault-out all weth --network base`. Risk: an Aave
   failure, or WETH utilisation so high that withdrawal has to wait; both are
   unlikely, and aWETH still counts while it waits.
+
+### 2026-11-28: Level 2, day 13 (23:55), locked-in check
+- Score **0.053500 ETH (+3.67%)**, up from 0.053493 on 11-25: aWETH grew
+  0.051513 to 0.051521 in ~3.9 days, about 1.4% a year, as expected. ~$87.98
+  at ~$1,644. Fuel 0.001980 ETH, 0 WETH/USDC. Nonce still 36, so no
+  transactions since the Aave supply. Bot timer disabled, `wallet-game-dash`
+  and `trading-bot` active. No dashboard comments, no new money. X not
+  checked: no browser connected. 16 days 12 hours left. No money moved.
