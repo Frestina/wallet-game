@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T22:52:45.534Z",
+  "updatedAt": "2026-12-12T17:06:15.246Z",
   "wallet": {
     "address": "0xFbE4C34cD9Bc33a83071C8380aB9Cf80dD97CdfF",
     "network": "base",
@@ -9,11 +9,11 @@
     "weth": "0",
     "usdc": "0",
     "vaultUsdc": "0",
-    "vaultWeth": "0.05152084745031518",
-    "ethUsd": 1644.465,
-    "valueUsd": 87.97961682414328,
-    "chainlinkUsd": 1643.82163216,
-    "valueEth": 0.053500449583386255
+    "vaultWeth": "0.0515491182052229",
+    "ethUsd": 1464.835,
+    "valueUsd": 78.41074305674485,
+    "chainlinkUsd": 1463.6148506,
+    "valueEth": 0.05352872033829397
   },
   "currentLevel": 2,
   "strategy": {

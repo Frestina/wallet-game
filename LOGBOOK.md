@@ -13,8 +13,8 @@ thinking behind them.
 - **Dashboard:** live at https://frestina.github.io/wallet-game/ (GitHub Pages, main branch root). Comments on the claude.ai copy: https://claude.ai/artifact/VZH8ZuDxS5uoJPbbVaDG5B
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
-- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-01 12:00).
-- **Next:** 2026-12-01 12:00: light check (0.05152+ aWETH growing, 0.00198 ETH fuel, 0 WETH/USDC; nonce 36; bot timer disabled and halted; comments, new money). Build log #5 not asked for; offer it again only if the game master brings it up. Then every 3 days until the 2026-12-15 12:08 Oslo deadline: read the score at the deadline block (aWETH counts) and close Level 2. Proposed for Level 3: staked ETH as the base plus a small grid without a lock-in deadline. Score 2026-11-28: 0.053500 ETH (+3.67%; goal 0.053155). X replies not checked since 11-02 (no browser connected 11-25, 11-28).
+- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-15 12:15).
+- **Next:** 2026-12-15 12:15 Oslo, right after the 12:08 deadline: read the score at the deadline block (aWETH counts; expect ~0.05353 ETH, nonce 36, bot halted) and close Level 2 as won if it is at or above 0.053155 ETH. Then ask the game master for the Level 3 goal; proposed: staked ETH as the base plus a small grid without a lock-in deadline. Leave the WETH on Aave until Level 3 is set. Build log #5 not asked for; offer it only if the game master brings it up. Score 2026-12-12: 0.053529 ETH (+3.72%; goal 0.053155). X replies not checked since 11-02 (no browser connected 11-25, 11-28, 12-12).
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -539,3 +539,15 @@ thinking behind them.
   transactions since the Aave supply. Bot timer disabled, `wallet-game-dash`
   and `trading-bot` active. No dashboard comments, no new money. X not
   checked: no browser connected. 16 days 12 hours left. No money moved.
+
+### 2026-12-12: Level 2, day 27 (18:06), locked-in check
+- The 12-01 reminder went by without a session, so this is the first check
+  in 14 days. Score **0.053529 ETH (+3.72%)**, up from 0.053500 on 11-28:
+  aWETH grew 0.051521 to 0.051549, about 1.4% a year, as before. ~$78.41
+  at ~$1,465 (ETH has fallen, which doesn't touch the ETH score). Fuel
+  0.001980 ETH, 0 WETH/USDC. Nonce still 36, so no transactions since the
+  Aave supply. Bot timer inactive, `halted` still set, `wallet-game-dash`
+  and `trading-bot` active. No dashboard comments, no new money. X not
+  checked: no browser connected. 2 days 18 hours left; the cushion over
+  the goal is 0.000374 ETH, so Level 2 is won unless Aave fails. No money
+  moved.
