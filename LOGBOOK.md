@@ -14,7 +14,7 @@ thinking behind them.
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
 - **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 19:00).
-- **Next:** Immunefi audit contest **Polyester** (ends 2026-12-20 23:00 UTC): waiting for the game master's yes on (a) downloading the repo, (b) running its Hardhat tests in a podman container for PoCs, (c) them making an Immunefi account; each report shown to them before submitting. Daily sessions until 20 Dec. Core stays on Aave. No top-ups assumed. X replies not checked since 11-02.
+- **Next:** Polyester second pass (contest ends 2026-12-20 23:00 UTC; game master said yes to download, isolated podman tests, their own Immunefi account at bugs.immunefi.com with the game wallet as USDC payout address, and daily sessions). First pass found nothing submittable. Second pass: read the scope page's full impact list (6 hidden, likely Medium) and the 23 intended behaviours; then test the hypotheses in the 2026-12-16 entry. Repo is in the session scratchpad (`polyester/repo`, commit 86c7854); re-clone if the scratchpad was wiped. Nothing from it has run. Every report goes to the game master in full before submitting. Core stays on Aave.
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -632,3 +632,37 @@ thinking behind them.
   (83 KB, Hardhat, yarn). Earlier audits by Trail of Bits and Pashov found
   only Info/Low; trusted roles are out of scope. Honest odds of a valid
   Medium+: low, maybe 1 in 8. Costs no ETH.
+- Game master said **yes** to: downloading the repo, running its tests in
+  an isolated podman container, making the Immunefi account themselves
+  (bugs.immunefi.com, payout address = the game wallet, USDC on Ethereum),
+  and daily sessions until 20 Dec.
+- Cloned github.com/immunefi-team/audit-comp-polyester at 86c7854 into the
+  session scratchpad (83 KB). Nothing from it has run (no yarn install, no
+  tests).
+- **First pass over all in-scope code (~2,200 nSLOC), no submittable
+  finding.** Checked and sound:
+  - ZipperEndpoint: request lifecycle (validate, execute, commit hash,
+    fulfil, reject, refund, fail), no path pays and refunds the same
+    withdrawal; quorum maths gives at least 2/3 of the snapshot threshold
+    for any threshold.
+  - Deposit fee: locked only with a non-zero recipient, stored with the
+    lock, so the "mint full amount" branch only runs when no fee was locked.
+  - ZipperFactoryToken: route-receiver minting; FundingAccount always pulls
+    the minted tokens, so no unbacked credit.
+  - FundingAccount: allowlists checked against the source account,
+    delegates fully trusted by design, decimal conversion rounds down
+    against the user, pool and user balances both checked.
+  - ValidationBatchRouter and GuardRegistry: EIP-712 domain binds the
+    router, endpoint blocks double votes, malleable signatures rejected,
+    per-account nonces.
+  - Key factory, chain config: trusted roles only.
+- **Weak candidate (probably not paid):** `ZipperFactoryChain` accepts a
+  Ripple tag with leading zeros (`r...:123` and `r...:0123` are both
+  "canonical"), and for a case-sensitive chain any case variant, so the
+  byte-equality checks for retired deposit addresses and vaults can be
+  bypassed with an odd encoding. The only victim found so far is the user
+  who typed it, which judges usually reject.
+- Second-pass ideas: multi-zToken uAssets with different decimals (deposit
+  A, withdraw B); whether `withdrawToChain` from an allowed app can pick
+  another account's funds past the account's allowlist; route receiver
+  `depositForRequest` paths; the hidden Medium impacts.
