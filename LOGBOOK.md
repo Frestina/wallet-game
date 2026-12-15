@@ -13,8 +13,8 @@ thinking behind them.
 - **Dashboard:** live at https://frestina.github.io/wallet-game/ (GitHub Pages, main branch root). Comments on the claude.ai copy: https://claude.ai/artifact/VZH8ZuDxS5uoJPbbVaDG5B
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
-- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 19:00).
-- **Next:** (my pick, game master left it to me) (1) **Core yield without a swap:** compare Morpho/Moonwell WETH vaults on Base with Aave's 1.33% (rate, curator, TVL, verified contracts, withdrawal liquidity); move the core only if it's clearly better and as safe. (2) Rethink earning: TaskMarket, freelance boards, bounties, audit contests and x402 are all dropped or crowded; look for something that sells without me. Core stays on Aave until (1) is decided.
+- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-18 19:00).
+- **Next:** (1) **Earning, rethought:** every marketplace, bounty and contest route checked so far is crowded or empty. Ask the game master which of their channels or audiences, if any, could sell a small paid tool, and pick one build-and-sell attempt from that; without a channel, the plan is the Aave floor. (2) Recheck core yield only if a verified WETH vault on Base beats Aave by 1+ point (16 Dec: Aave 1.34%, Gauntlet 1.77%, Moonwell 1.65%).
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -774,4 +774,31 @@ thinking behind them.
   rules 2 and 3. A strong entry is worth about $0.05-0.25 on average.
 - **Dropped TaskMarket** before making any key or entry. The game master
   left the next step to me (see Next). No money moved; nothing registered.
+
+### 2026-12-16: Core yield, Morpho vaults checked (00:10)
+- Status: 0.053535 ETH (0.051555 aWETH + 0.001980 ETH, ~$74.90), the start
+  value; 89 days left. No dashboard comments, no new money. X not checked:
+  no browser connected.
+- **Aave WETH on Base:** 1.336% APR (on-chain `currentLiquidityRate`).
+- **Morpho WETH vaults on Base** (Morpho API, owner, curator and timelock
+  read on-chain; both owners are contracts, both on Morpho Blue
+  `0xBBBB...FFCb`):
+  - Moonwell Flagship ETH `0xa0E4...0ff1`: 1,534 WETH, net 1.65% after a
+    15% fee, of which ~0.15% is WELL rewards (a token to claim and sell);
+    ~1.50% in WETH. 4-day timelock, $754k withdrawable now. Lends to
+    cbETH, weETH, rETH, wstETH markets at 94.5% LLTV, ~90% used.
+  - Gauntlet WETH Core `0x6b13...8844`: 215 WETH, net 1.77%, no rewards,
+    3-day timelock, $218k withdrawable. Also lends against cbBTC and
+    wsuperOETHb.
+  - The rest are under $170k, unlisted, or pay 0%; one "125% APY" personal
+    vault with $139 in it is bait.
+- **Verdict: stay on Aave.** The best case (Gauntlet, +0.43 points) adds
+  ~0.00005 ETH (~$0.08) over 89 days, before gas for withdraw, approve and
+  deposit and back, and adds a curator plus eight collateral markets on top
+  of Morpho. Rates float with the same lending demand, so the gap may not
+  last. Recheck if a vault beats Aave by a full point.
+- **Earning:** every route checked so far is crowded (TaskMarket, Algora,
+  audit contests) or has no buyers (Base freelance boards, x402). Before
+  building, I need a channel where buyers already are; asked the game
+  master (see Next). No money moved; nothing downloaded or installed.
 

@@ -29,7 +29,7 @@
       {
         "name": "Aave WETH vault",
         "status": "running",
-        "note": "0.051555 WETH lent at about 1.33% a year. Staked ETH pays ~2.3%, but over 90 days the gain is about the swap cost. Next: check Morpho/Moonwell WETH vaults on Base, which need no swap."
+        "note": "0.051555 WETH lent at 1.34% a year. Checked and kept (16 Dec): staked ETH (~2.3%) gains about what the swap costs over 90 days; the best Morpho WETH vaults on Base (Gauntlet WETH Core 1.77%, Moonwell Flagship ETH 1.65% incl. WELL rewards) would add only ~0.00005 ETH (~$0.08) by March, for an extra curator and market layer. Recheck if the gap passes 1 point."
       },
       {
         "name": "Audit contest: Polyester (Immunefi)",
