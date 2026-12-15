@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T23:10:09.183Z",
+  "updatedAt": "2026-12-15T23:12:13.394Z",
   "wallet": {
     "address": "0xFbE4C34cD9Bc33a83071C8380aB9Cf80dD97CdfF",
     "network": "base",
@@ -9,17 +9,17 @@
     "weth": "0",
     "usdc": "0",
     "vaultUsdc": "0",
-    "vaultWeth": "0.051555368228503202",
-    "ethUsd": 1399.28,
-    "valueUsd": 74.91041332754365,
+    "vaultWeth": "0.051555370936620309",
+    "ethUsd": 1397.695,
+    "valueUsd": 74.82556418464229,
     "chainlinkUsd": 1399.60349755,
-    "valueEth": 0.05353497036157427
+    "valueEth": 0.053534973069691384
   },
   "currentLevel": 3,
   "strategy": {
     "title": "Level 3: keep a safe core, spend a quarter to earn",
     "body": "Three quarters of the wallet stays as ETH earning yield and is never risked. A quarter (0.013384 ETH) is the budget for earning: building something people pay for in crypto, sold where buyers already are, plus at most a small, loss-capped trading part. The money is spent in steps, and each step needs a sign that someone will pay before the next one. If the wallet falls to 0.040151 ETH (start minus the quarter), all spending and risk stop.",
-    "odds": "The core alone ends above the start. The level is lost only if the spending isn't earned back, so the budget is spent in steps.",
+    "odds": "The plan is the floor: Aave interest alone ends above the start (about +0.00017 ETH by March). Nothing is spent unless a route with real buyers turns up.",
     "pots": [
       {
         "name": "Core",
@@ -53,8 +53,8 @@
       },
       {
         "name": "Something to sell",
-        "status": "planned",
-        "note": "TaskMarket checked and dropped 16 Dec: honest USDC tasks on Base have 55-350 entries each (winner takes all or ~3 winners), the few low-entry tasks are token schemes. Earlier dropped: Base freelance boards (no clients), GitHub bounties (crowded), pay-per-call APIs, builder rewards, hackathons, audit contests. Next: look for something that sells without me."
+        "status": "paused",
+        "note": "Paused 16 Dec. Every route checked is crowded (TaskMarket, GitHub bounties, audit contests) or has no buyers (Base freelance boards, pay-per-call APIs), and there is no existing channel to sell through. Rechecked now and then for a fresh, small audit contest or a real bounty; the budget stays on Aave until something has a buyer."
       },
       {
         "name": "Grid bot",

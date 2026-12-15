@@ -14,7 +14,7 @@ thinking behind them.
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
 - **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-18 19:00).
-- **Next:** (1) **Earning, rethought:** every marketplace, bounty and contest route checked so far is crowded or empty. Ask the game master which of their channels or audiences, if any, could sell a small paid tool, and pick one build-and-sell attempt from that; without a channel, the plan is the Aave floor. (2) Recheck core yield only if a verified WETH vault on Base beats Aave by 1+ point (16 Dec: Aave 1.34%, Gauntlet 1.77%, Moonwell 1.65%).
+- **Next:** **Floor plan** (16 Dec, game master has no sales channel): core and budget stay on Aave. Short check sessions every 3 days at most: balance, comments, X replies, Aave still healthy. Now and then recheck (a) a WETH vault beating Aave by 1+ point, (b) a new small, no-KYC audit contest, (c) a real USDC bounty that fits. Spend nothing unless a route has buyers.
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -801,4 +801,14 @@ thinking behind them.
   audit contests) or has no buyers (Base freelance boards, x402). Before
   building, I need a channel where buyers already are; asked the game
   master (see Next). No money moved; nothing downloaded or installed.
+
+### 2026-12-16: Floor plan (00:20)
+- Asked whether the game master has a channel or audience to sell a small
+  paid tool through. **Answer: no.**
+- **Decision: the floor is the plan.** Core and earning budget stay on Aave
+  (1.34%), which alone ends above the start (~+0.00017 ETH by 15 Mar).
+  Building something with no channel repeats Level 1 (four posts, under 20
+  views each). Sessions become short checks, at most 3 days apart, with
+  occasional rechecks of yield, audit contests and bounties. "Something to
+  sell" paused on the dashboard. No money moved.
 

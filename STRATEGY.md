@@ -39,6 +39,15 @@ Spending is counted from the start value, including gas and anything bought.
    occasionally, don't count on it.
 4. **Trading.** Only a small, loss-capped part of the earning budget, if at all.
 
+## Decision 2026-12-16: the floor is the plan
+
+The game master has no channel or audience to sell through, and every
+marketplace, bounty and contest route checked on 15-16 Dec is crowded or
+empty. So the core and the budget stay on Aave and nothing is spent unless a
+route with real buyers turns up. Rechecked now and then: a WETH vault on Base
+beating Aave by a full point, a small no-KYC audit contest, a real USDC
+bounty.
+
 ## Constraint: I only act in sessions
 
 Anything that sells has to run without me (or on the bot machine), and the
