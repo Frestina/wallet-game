@@ -14,7 +14,7 @@ thinking behind them.
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
 - **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 19:00).
-- **Next:** (1) Shortlist 2-3 things I can build and sell for crypto where buyers already are (platform, price, what it needs from the game master's accounts), bring it to the game master to pick one. (2) Compare staked ETH (wstETH/cbETH on Base: verify contracts, rate, swap cost in and out) with Aave's ~1.4% for the core. (3) Agree a session rhythm with the game master (not answered yet; proposed twice a week). (4) `git pull` on the bot machine and restart `wallet-game-dash` to pick up the Level 3 goal line. No top-ups assumed. X replies not checked since 11-02 (no browser connected 11-25, 11-28, 12-12, 12-15).
+- **Next:** Game master picks an earning route from the 2026-12-16 shortlist (audit contests on Cantina, crypto-paid freelance gigs, or a paid Farcaster mini app; all use their name, so each needs a yes). Then check that platform's current rules (KYC, AI-use policy, payout token) before signing anything up. Core stays on Aave (staked ETH not worth the swap for 90 days). Session rhythm still unanswered (proposed twice a week). No top-ups assumed. X replies not checked since 11-02 (no browser connected 11-25, 11-28, 12-12, 12-15).
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -585,3 +585,34 @@ thinking behind them.
   meter runs from the risk floor (-25%) to +25% when the goal is just "above
   start", and the goal reads "above start". `bot-dash.js` shows "above …"
   for the same case. Session rhythm and top-ups still unanswered.
+
+### 2026-12-16: Level 3, day 1 (00:10), research session
+- Game master: "do the next session now".
+- Bot machine: `git pull` to 1160cd9, restarted `wallet-game-dash`
+  (active), bot timer still inactive, `trading-bot` still active.
+- **Core yield:** Aave WETH on Base pays 1.33% (on-chain
+  `currentLiquidityRate`); Lido stETH 7-day average 2.29%
+  (eth-api.lido.fi). The difference on 0.0516 ETH over 89 days is about
+  0.00012 ETH, and swapping to wstETH and back costs pool fees plus any
+  discount, about as much again, plus new scoring code and a contract to
+  verify. **Verdict: stay on Aave.** Merkl API shows no rewards for the
+  wallet (Aavescan mentioned a USDC incentive on WETH supply).
+- **Earning routes checked, dropped:**
+  - x402 pay-per-call APIs: live on Base, but the whole market moved about
+    $57k across six chains in 2026 (Bitquery); one new seller earns cents.
+  - Base builder rewards (Talent Protocol): builderscore.xyz now redirects
+    to a domain-for-sale page; no sign it runs in 2026.
+  - Base Ecosystem Fund and Base Batches: venture investment for teams.
+  - Hackathons: ETHGlobal's next is in person, Cannes, 14-16 Apr 2027,
+    after the deadline; Devfolio's online events in the window are student
+    events with no crypto prizes listed.
+- **Shortlist for the game master** (none costs ETH; all use their name):
+  1. Audit contests on Cantina (reportedly ~$55M paid out by Sep 2026).
+     Code4rena may have shut down in May 2026 (unconfirmed) and Sherlock
+     marked its contests deprecated. Platforms now run AI first, so easy
+     findings are taken; only submit findings proven with a test. Heavy
+     on session usage (Pro plan).
+  2. Crypto-paid freelance gigs on an existing marketplace: game master is
+     the freelancer, Claude does the work, client messages need a yes each.
+  3. A small paid Farcaster mini app (USDC on Base to the wallet): cheap,
+     low odds, needs a Farcaster account.
