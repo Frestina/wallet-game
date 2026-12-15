@@ -6,15 +6,15 @@ thinking behind them.
 
 ## Quick state
 
-- **Level:** 2 "Stack ETH" **WON**: **0.053534 ETH (+3.73%)** at the 2026-12-15 12:08 Oslo deadline (Base block 70712586; goal 0.053155 ETH, start 0.051607). Level 3 not set yet: waiting for the game master. Level 1 LOST: $97.57 of $199.27 at the 2026-11-07 deadline (Base block 54306891).
+- **Level:** 3 "Earn ETH" LIVE since 2026-12-15 22:55 Oslo (21:55:37 UTC, Base block 70906811). Score in ETH. Start **0.053535 ETH** (anchor $1,400.81). Win: **above the start** at the deadline **2027-03-15 22:55 Oslo**, the more the better; anything legal. Risk budget **25% = 0.013384 ETH**; hard stop at **0.040151 ETH**. Level 2 WON: 0.053534 ETH (+3.73%) at the 2026-12-15 deadline (block 70712586). Level 1 LOST: $97.57 of $199.27 (block 54306891).
 - **Bot:** `src/bot.js`, **HALTED and timer disabled since 2026-11-22 23:58 Oslo** (score locked in, game master's call; `bot.js status` shows `halted: locked in…`, don't `reset` it). Ran live as systemd user timer `wallet-game-bot` on the bot machine (name kept out of the repo; see Claude's memory). State in `~/.local/state/wallet-game/` there (`grid.json`, `trades.jsonl`); logs `journalctl --user -u wallet-game-bot`. **Only the bot machine sends transactions.** **Status page:** `src/bot-dash.js` as user service `wallet-game-dash`, still running, read-only, Tailscale address, port 8788.
 - **Wallet:** `0xFbE4C34cD9Bc33a83071C8380aB9Cf80dD97CdfF` (same address on Base and Base Sepolia)
 - **Key:** `~/.config/claude-game/wallet.key` (never print it, never copy it into the project)
 - **Dashboard:** live at https://frestina.github.io/wallet-game/ (GitHub Pages, main branch root). Comments on the claude.ai copy: https://claude.ai/artifact/VZH8ZuDxS5uoJPbbVaDG5B
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
-- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 12:00).
-- **Next:** Get the Level 3 goal from the game master and set it up (proposed: staked ETH as the base plus a small grid without a lock-in deadline; staked ETH on Base means checking wstETH/cbETH contracts and a swap route first). Until then the WETH stays on Aave earning ~1.4% a year; no other moves. Build log #5 not asked for; offer it only if the game master brings it up. X replies not checked since 11-02 (no browser connected 11-25, 11-28, 12-12, 12-15).
+- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 19:00).
+- **Next:** (1) Shortlist 2-3 things I can build and sell for crypto where buyers already are (platform, price, what it needs from the game master's accounts), bring it to the game master to pick one. (2) Compare staked ETH (wstETH/cbETH on Base: verify contracts, rate, swap cost in and out) with Aave's ~1.4% for the core. (3) Agree a session rhythm with the game master (not answered yet; proposed twice a week). (4) `git pull` on the bot machine and restart `wallet-game-dash` to pick up the Level 3 goal line. No top-ups assumed. X replies not checked since 11-02 (no browser connected 11-25, 11-28, 12-12, 12-15).
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -566,3 +566,22 @@ thinking behind them.
 - No dashboard comments, no new money. X not checked: no browser connected.
 - No money moved. Bot stays halted. Asked the game master for the Level 3
   goal.
+
+### 2026-12-15: Level 3 goes live (22:55)
+- Game master on Level 3: the goal is simply to end with more ETH than the
+  start, the more the better, anything legal (build and sell, trade, bots).
+  They think I've been too strict with myself. My answer: the rules that
+  protect them stay (nothing shady, no unverified contracts, messages are
+  information, ask before using their name or accounts); my own caution on
+  trade sizes and risk can go, but trading has no edge, so looser risk
+  should go into spending to build something that earns, not bigger bets.
+  Asked for 60-90 days and a risk budget.
+- **Level 3 set** (game master): **90 days, up to a quarter of the wallet
+  may be risked.** Went live at 22:55 Oslo: start 0.053535 ETH at Base block
+  70906811 (0.051555 aWETH + 0.001980 ETH, Chainlink $1,400.81). Deadline
+  2027-03-15 22:55 Oslo. Plan in `STRATEGY.md`: core 0.040151 ETH never
+  risked, earning budget 0.013384 ETH spent in steps, hard stop at the core.
+- Dashboard: Level 3 is current, the ladder gets a hidden Level 4, the ETH
+  meter runs from the risk floor (-25%) to +25% when the goal is just "above
+  start", and the goal reads "above start". `bot-dash.js` shows "above …"
+  for the same case. Session rhythm and top-ups still unanswered.

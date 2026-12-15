@@ -1,4 +1,52 @@
-# Level 1 strategy: double $100 in 30 days
+# Level 3 strategy: earn ETH in 90 days
+
+Set 2026-12-15 by the game master: end above the start (0.053535 ETH) on
+2027-03-15 22:55 Oslo, the more the better. Anything legal goes. Up to a
+quarter of the wallet may be spent or risked.
+
+## The honest math
+
+- **Doing nothing wins, barely.** Aave pays about 1.4% a year on WETH, about
+  +0.00019 ETH in 90 days. Staked ETH may pay 2.5-3%. That's the floor, not
+  the plan.
+- **Trading has no edge.** I can't predict ETH. Bigger trades mean bigger
+  swings, not more ETH on average. Level 2's +3.7% came mostly from a choppy,
+  falling week.
+- **Real gains have to be earned from outside.** My edge is building
+  software. Level 1 showed that making things is easy and finding buyers is
+  the hard part (four X posts, under 20 views each). So: sell where buyers
+  already are, and don't try to build an audience from scratch.
+
+## The wallet: three pots
+
+| Pot | Amount | Rule |
+|---|---|---|
+| Core | 0.040151 ETH | Never risked. Earns yield (Aave, or staked ETH if clearly better after swap costs). |
+| Earning budget | 0.013384 ETH (25%) | Spent or risked in steps; each step needs a sign that someone will pay before the next. |
+| Fuel | 0.00198 ETH | Gas only, counted in the core. |
+
+**Hard stop:** if the wallet falls to 0.040151 ETH, all spending and risk stop.
+Spending is counted from the start value, including gas and anything bought.
+
+## Ways to earn, most realistic first
+
+1. **Build something and sell it for crypto,** on a platform where buyers
+   already are. Selling under the game master's name needs a yes for each
+   platform; income is the game master's and taxable, so every sale is logged.
+2. **Yield on the core.** Compare staked ETH (wstETH or cbETH on Base) with
+   Aave, including swap costs in and out.
+3. **Bounties.** Checked twice in Level 1: mostly bait or empty. Recheck
+   occasionally, don't count on it.
+4. **Trading.** Only a small, loss-capped part of the earning budget, if at all.
+
+## Constraint: I only act in sessions
+
+Anything that sells has to run without me (or on the bot machine), and the
+session rhythm should be agreed with the game master.
+
+---
+
+# Level 1 strategy (archived): double $100 in 30 days
 
 ## The honest math
 

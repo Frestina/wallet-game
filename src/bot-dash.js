@@ -81,7 +81,7 @@ async function page() {
 <table>
 <tr><th>Holdings in ETH</th><td><strong>${eth(score)}</strong> ≈ ${usd(score * m.price)}</td></tr>
 ${vsStart == null ? "" : `<tr><th>Against the start</th><td class="${cls(vsStart)}">${signed(score - lvl.startValueEth, 6)} ETH (${signed(vsStart)}%) · start ${eth(lvl.startValueEth)}</td></tr>`}
-${lvl?.targetValueEth ? `<tr><th>Goal</th><td>${eth(lvl.targetValueEth)} (+${lvl.targetPct}%) · ${score >= lvl.targetValueEth ? '<span class="ahead">reached now</span>' : `${eth(lvl.targetValueEth - score)} to go`}</td></tr>` : ""}
+${lvl?.targetValueEth ? `<tr><th>Goal</th><td>${lvl.targetPct ? `${eth(lvl.targetValueEth)} (+${lvl.targetPct}%)` : `above ${eth(lvl.targetValueEth)}`} · ${score > lvl.targetValueEth ? '<span class="ahead">reached now</span>' : `${eth(lvl.targetValueEth - score)} to go`}</td></tr>` : ""}
 ${bench == null ? "" : `<tr><th>Benchmark: just hold the go-live 50/50</th><td>${eth(bench)} · grid is <span class="${cls(score - bench)}">${signed(score - bench, 6)} ETH (${signed((score / bench - 1) * 100)}%)</span></td></tr>`}
 ${left == null ? "" : `<tr><th>Time left</th><td>${left > 0 ? `${Math.floor(left / 864e5)} d ${Math.floor(left / 36e5) % 24} h · deadline ${when(lvl.deadline)} Oslo` : "deadline passed"}</td></tr>`}
 <tr><th>Wallet</th><td>${e.toFixed(6)} ETH (gas) · ${w.toFixed(6)} WETH · ${u.toFixed(2)} USDC${v > 0 ? ` · ${v.toFixed(2)} USDC in Aave` : ""}</td></tr>

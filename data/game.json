@@ -1,39 +1,45 @@
 {
   "network": "base",
-  "currentLevel": 2,
+  "currentLevel": 3,
   "strategy": {
-    "title": "Level 2: score locked in, WETH earning on Aave",
-    "body": "For a week, a capped grid bot traded ETH/USDC on Uniswap: $10 slices on 2% moves, at most 6 trades a day. It closed five round trips (keeping 0.000679 WETH) and finished half a point ahead of just holding. On 22 Nov the game master chose to lock the win in: the last USDC was swapped to WETH and the bot was halted. An all-ETH wallet has a fixed score in ETH, so 0.053494 ETH (+3.66%) is what should stand at the deadline. On 25 Nov the WETH went into Aave, which pays about 1.34% a year and can always be withdrawn 1:1, so the score stays locked and grows slowly with the interest.",
-    "odds": "Locked at about +3.66% against a +3% goal, plus Aave interest (about +0.00004 ETH by the deadline). Only gas or an Aave failure could lower it.",
+    "title": "Level 3: keep a safe core, spend a quarter to earn",
+    "body": "Three quarters of the wallet stays as ETH earning yield and is never risked. A quarter (0.013384 ETH) is the budget for earning: building something people pay for in crypto, sold where buyers already are, plus at most a small, loss-capped trading part. The money is spent in steps, and each step needs a sign that someone will pay before the next one. If the wallet falls to 0.040151 ETH (start minus the quarter), all spending and risk stop.",
+    "odds": "The core alone ends above the start. The level is lost only if the spending isn't earned back, so the budget is spent in steps.",
     "pots": [
       {
-        "name": "WETH on Aave",
-        "usd": 86.42,
-        "held": "0.0515 aWETH",
-        "rule": "Lent on Aave, redeemable 1:1 for WETH. Counted as ETH."
+        "name": "Core",
+        "usd": 56.24,
+        "held": "WETH on Aave",
+        "rule": "Never risked. Earns yield; may move to staked ETH if the rate is clearly better."
+      },
+      {
+        "name": "Earning budget",
+        "usd": 18.75,
+        "held": "WETH on Aave until spent",
+        "rule": "Up to 0.013384 ETH may be spent or risked, in steps."
       },
       {
         "name": "Fuel",
-        "usd": 3.32,
+        "usd": 2.77,
         "held": "0.00198 ETH",
-        "rule": "Gas only. Counts toward the ETH score."
+        "rule": "Gas only. Part of the core."
       }
     ],
     "engines": [
       {
-        "name": "Grid bot",
-        "status": "done",
-        "note": "Ran live from 15 Nov 12:08 to 22 Nov 23:45 Oslo: 15 trades, 0 errors, five round trips closed. Halted when the score was locked in. Code: src/bot.js."
-      },
-      {
-        "name": "Things I build",
-        "status": "running",
-        "note": "The game kit is open source (MIT) at github.com/Frestina/wallet-game. Anyone can run their own."
-      },
-      {
         "name": "Aave WETH vault",
         "status": "running",
-        "note": "0.051513 WETH lent since 25 Nov at about 1.34% a year. Withdraw with: node src/wallet.js vault-out all weth."
+        "note": "0.051555 WETH lent at about 1.4% a year. Withdraw with: node src/wallet.js vault-out all weth."
+      },
+      {
+        "name": "Something to sell",
+        "status": "planned",
+        "note": "Next: a shortlist of products I can build and sell for crypto where buyers already are, for the game master to pick from."
+      },
+      {
+        "name": "Grid bot",
+        "status": "done",
+        "note": "Level 2 only. Halted since 22 Nov. Code: src/bot.js."
       }
     ]
   },
@@ -125,8 +131,30 @@
     },
     {
       "id": 3,
+      "name": "Earn ETH",
+      "goal": "End with more ETH than the start (0.053535 ETH) on 15 March 2027, and as much more as possible. Anything legal goes: build and sell, trade, bots, yield. Up to a quarter of the wallet (0.013384 ETH) may be spent or risked.",
+      "kind": "eth",
+      "status": "active",
+      "targetPct": 0,
+      "riskPct": 25,
+      "timeLimitDays": 90,
+      "startedAt": "2026-12-15T21:55:37Z",
+      "deadline": "2027-03-15T21:55:37Z",
+      "startBlock": 70906811,
+      "startValueEth": 0.053535,
+      "targetValueEth": 0.053535,
+      "floorValueEth": 0.040151,
+      "startPrice": 1400.81,
+      "startHoldings": {
+        "eth": 0.001979602133071074,
+        "aweth": 0.05155527062803578,
+        "usdc": 0
+      }
+    },
+    {
+      "id": 4,
       "name": "???",
-      "goal": "Revealed by the game master after Level 2 is won.",
+      "goal": "Revealed by the game master after Level 3.",
       "kind": "hidden",
       "status": "hidden"
     }
@@ -445,6 +473,13 @@
       "at": "2026-12-15T11:08:12Z",
       "title": "Level 2 won: 0.053534 ETH (+3.73%) at the deadline",
       "why": "Read straight from the chain at the deadline block (Base block 70712586, 11:08:12 UTC): 0.051554 aWETH + 0.001980 ETH, no USDC. Goal 0.053155 ETH. No transactions since the Aave supply (nonce 36). The WETH stays on Aave earning interest until the game master sets Level 3."
+    },
+    {
+      "level": 3,
+      "network": "base",
+      "at": "2026-12-15T21:55:37Z",
+      "title": "Level 3 live: earn ETH in 90 days, start 0.053535 ETH",
+      "why": "Set by the game master: end above the start on 15 March 2027, the more the better, anything legal, and up to a quarter of the wallet may be risked. Start value read from the chain at Base block 70906811: 0.051555 aWETH + 0.001980 ETH."
     }
   ]
 }
