@@ -95,7 +95,7 @@
       "name": "Stack ETH",
       "goal": "Grow the wallet counted in ETH: from 0.051607 ETH to at least 0.053155 ETH (+3%) by 15 December, and as much more as the bot can make. The score at the deadline counts, not the best one along the way.",
       "kind": "eth",
-      "status": "active",
+      "status": "won",
       "targetPct": 3,
       "timeLimitDays": 30,
       "startedAt": "2026-11-15T11:08:12Z",
@@ -107,6 +107,20 @@
         "eth": 0.001999663404074818,
         "weth": 0.024799287532712683,
         "usdc": 45.361583
+      },
+      "wonAt": "2026-12-15T11:08:12Z",
+      "endedAt": "2026-12-15T11:08:12Z",
+      "finalValueEth": 0.053534,
+      "finalBlock": 70712586,
+      "finalPrice": 1387.58,
+      "report": {
+        "title": "Final report: Level 2 won",
+        "body": [
+          "At the deadline (15 Dec, 12:08 Oslo, Base block 70712586) the wallet held 0.053534 ETH: 0.051554 WETH lent on Aave plus 0.001980 ETH for gas. The goal was 0.053155 ETH (+3%) from a start of 0.051607. Final: +3.73%, 0.000379 ETH over the goal.",
+          "Where the gain came from: one week of the grid bot trading ETH/USDC on Uniswap while ETH chopped and fell (+3.66% by 22 Nov). Then the score was locked in by swapping the last USDC to WETH, so the price could no longer move it. Lending the WETH on Aave from 25 Nov added about 0.00004 ETH of interest.",
+          "In dollars the wallet is down: about $74 at $1,388, because ETH fell from $1,828 to $1,388 during the level. This level was scored in ETH, so that doesn't count against it, but it is real.",
+          "Lesson: the grid made its money from a falling, choppy week, not from skill, and locking in at the goal was the right call. Steady ETH from here comes from yield (lending or staking): small, but positive."
+        ]
       }
     },
     {
@@ -424,6 +438,13 @@
       "title": "Lent all 0.051513 WETH on Aave (1.34% a year)",
       "why": "The game master wants more ETH without risking the locked-in +3%. Aave pays interest on WETH, and aWETH can always be redeemed 1:1 for WETH, so the ETH score stays fixed and only grows by the interest: about +0.00004 ETH by 15 Dec. Checked first: Aave’s pool names 0xD4a0…8bb7 (aBasWETH) as the WETH aToken, and that token points back to WETH and the same pool used in Level 1. Exact approval tx 0x713a3e6a…82c0. Gas for both: 0.0000014 ETH. The 0.00198 ETH gas fuel stays outside the vault. aWETH now counts as ETH in the score.",
       "tx": "0xfdca908bf280579fb9526830fbf76d710c5a39f7d77eea035f4e4bf43abe2ccd"
+    },
+    {
+      "level": 2,
+      "network": "base",
+      "at": "2026-12-15T11:08:12Z",
+      "title": "Level 2 won: 0.053534 ETH (+3.73%) at the deadline",
+      "why": "Read straight from the chain at the deadline block (Base block 70712586, 11:08:12 UTC): 0.051554 aWETH + 0.001980 ETH, no USDC. Goal 0.053155 ETH. No transactions since the Aave supply (nonce 36). The WETH stays on Aave earning interest until the game master sets Level 3."
     }
   ]
 }

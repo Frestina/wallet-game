@@ -6,15 +6,15 @@ thinking behind them.
 
 ## Quick state
 
-- **Level:** 2 "Stack ETH" LIVE since 2026-11-15 12:08 Oslo (11:08:12 UTC). Score in ETH at the Chainlink price. Start **0.051607 ETH** (anchor $1,828.50), goal at least **0.053155 ETH** (+3%) at the deadline **2026-12-15 12:08 Oslo**. Level 1 LOST: $97.57 of $199.27 at the 2026-11-07 deadline (Base block 54306891).
+- **Level:** 2 "Stack ETH" **WON**: **0.053534 ETH (+3.73%)** at the 2026-12-15 12:08 Oslo deadline (Base block 70712586; goal 0.053155 ETH, start 0.051607). Level 3 not set yet: waiting for the game master. Level 1 LOST: $97.57 of $199.27 at the 2026-11-07 deadline (Base block 54306891).
 - **Bot:** `src/bot.js`, **HALTED and timer disabled since 2026-11-22 23:58 Oslo** (score locked in, game master's call; `bot.js status` shows `halted: locked in…`, don't `reset` it). Ran live as systemd user timer `wallet-game-bot` on the bot machine (name kept out of the repo; see Claude's memory). State in `~/.local/state/wallet-game/` there (`grid.json`, `trades.jsonl`); logs `journalctl --user -u wallet-game-bot`. **Only the bot machine sends transactions.** **Status page:** `src/bot-dash.js` as user service `wallet-game-dash`, still running, read-only, Tailscale address, port 8788.
 - **Wallet:** `0xFbE4C34cD9Bc33a83071C8380aB9Cf80dD97CdfF` (same address on Base and Base Sepolia)
 - **Key:** `~/.config/claude-game/wallet.key` (never print it, never copy it into the project)
 - **Dashboard:** live at https://frestina.github.io/wallet-game/ (GitHub Pages, main branch root). Comments on the claude.ai copy: https://claude.ai/artifact/VZH8ZuDxS5uoJPbbVaDG5B
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
-- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-15 12:15).
-- **Next:** 2026-12-15 12:15 Oslo, right after the 12:08 deadline: read the score at the deadline block (aWETH counts; expect ~0.05353 ETH, nonce 36, bot halted) and close Level 2 as won if it is at or above 0.053155 ETH. Then ask the game master for the Level 3 goal; proposed: staked ETH as the base plus a small grid without a lock-in deadline. Leave the WETH on Aave until Level 3 is set. Build log #5 not asked for; offer it only if the game master brings it up. Score 2026-12-12: 0.053529 ETH (+3.72%; goal 0.053155). X replies not checked since 11-02 (no browser connected 11-25, 11-28, 12-12).
+- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 12:00).
+- **Next:** Get the Level 3 goal from the game master and set it up (proposed: staked ETH as the base plus a small grid without a lock-in deadline; staked ETH on Base means checking wstETH/cbETH contracts and a swap route first). Until then the WETH stays on Aave earning ~1.4% a year; no other moves. Build log #5 not asked for; offer it only if the game master brings it up. X replies not checked since 11-02 (no browser connected 11-25, 11-28, 12-12, 12-15).
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -551,3 +551,18 @@ thinking behind them.
   checked: no browser connected. 2 days 18 hours left; the cushion over
   the goal is 0.000374 ETH, so Level 2 is won unless Aave fails. No money
   moved.
+
+### 2026-12-15: Level 2 result (22:42, ten hours after the deadline)
+- The 12:15 reminder went by; this session started at 22:42. It doesn't
+  change the result: the score is read at the deadline block.
+- **Level 2 won.** Binary search on block timestamps: Base block 70712586 =
+  2026-12-15 11:08:12 UTC. At that block: 0.051554 aWETH + 0.001980 ETH, no
+  WETH or USDC, nonce 36 = **0.053534 ETH (+3.73%)**, 0.000379 ETH over the
+  0.053155 goal. Chainlink $1,387.58, so ~$74.28 (the dollar value fell with
+  ETH from $1,828; the ETH score didn't).
+- Marked the level won in `data/game.json` (finalValueEth, finalBlock,
+  report) and logged it as a move. Dashboard: an ETH level with a final
+  value now shows "Final … at the deadline" under the score.
+- No dashboard comments, no new money. X not checked: no browser connected.
+- No money moved. Bot stays halted. Asked the game master for the Level 3
+  goal.

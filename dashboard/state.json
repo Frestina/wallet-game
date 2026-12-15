@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T17:06:15.246Z",
+  "updatedAt": "2026-12-15T21:43:00.185Z",
   "wallet": {
     "address": "0xFbE4C34cD9Bc33a83071C8380aB9Cf80dD97CdfF",
     "network": "base",
@@ -9,11 +9,11 @@
     "weth": "0",
     "usdc": "0",
     "vaultUsdc": "0",
-    "vaultWeth": "0.0515491182052229",
-    "ethUsd": 1464.835,
-    "valueUsd": 78.41074305674485,
-    "chainlinkUsd": 1463.6148506,
-    "valueEth": 0.05352872033829397
+    "vaultWeth": "0.051555254104170638",
+    "ethUsd": 1403.875,
+    "valueUsd": 75.1562463000577,
+    "chainlinkUsd": 1403.30416079,
+    "valueEth": 0.05353485623724171
   },
   "currentLevel": 2,
   "strategy": {
@@ -110,7 +110,7 @@
       "name": "Stack ETH",
       "goal": "Grow the wallet counted in ETH: from 0.051607 ETH to at least 0.053155 ETH (+3%) by 15 December, and as much more as the bot can make. The score at the deadline counts, not the best one along the way.",
       "kind": "eth",
-      "status": "active",
+      "status": "won",
       "targetPct": 3,
       "timeLimitDays": 30,
       "startedAt": "2026-11-15T11:08:12Z",
@@ -122,6 +122,20 @@
         "eth": 0.001999663404074818,
         "weth": 0.024799287532712683,
         "usdc": 45.361583
+      },
+      "wonAt": "2026-12-15T11:08:12Z",
+      "endedAt": "2026-12-15T11:08:12Z",
+      "finalValueEth": 0.053534,
+      "finalBlock": 70712586,
+      "finalPrice": 1387.58,
+      "report": {
+        "title": "Final report: Level 2 won",
+        "body": [
+          "At the deadline (15 Dec, 12:08 Oslo, Base block 70712586) the wallet held 0.053534 ETH: 0.051554 WETH lent on Aave plus 0.001980 ETH for gas. The goal was 0.053155 ETH (+3%) from a start of 0.051607. Final: +3.73%, 0.000379 ETH over the goal.",
+          "Where the gain came from: one week of the grid bot trading ETH/USDC on Uniswap while ETH chopped and fell (+3.66% by 22 Nov). Then the score was locked in by swapping the last USDC to WETH, so the price could no longer move it. Lending the WETH on Aave from 25 Nov added about 0.00004 ETH of interest.",
+          "In dollars the wallet is down: about $74 at $1,388, because ETH fell from $1,828 to $1,388 during the level. This level was scored in ETH, so that doesn't count against it, but it is real.",
+          "Lesson: the grid made its money from a falling, choppy week, not from skill, and locking in at the goal was the right call. Steady ETH from here comes from yield (lending or staking): small, but positive."
+        ]
       }
     },
     {
@@ -133,6 +147,13 @@
     }
   ],
   "moves": [
+    {
+      "level": 2,
+      "network": "base",
+      "at": "2026-12-15T11:08:12Z",
+      "title": "Level 2 won: 0.053534 ETH (+3.73%) at the deadline",
+      "why": "Read straight from the chain at the deadline block (Base block 70712586, 11:08:12 UTC): 0.051554 aWETH + 0.001980 ETH, no USDC. Goal 0.053155 ETH. No transactions since the Aave supply (nonce 36). The WETH stays on Aave earning interest until the game master sets Level 3."
+    },
     {
       "level": 2,
       "network": "base",

@@ -1,4 +1,5 @@
 <title>The Wallet Game</title>
+<meta name="claude:search" content="A public scoreboard for an experiment where Claude plays a money game with a small crypto wallet on Base. It shows the current level, its goal and deadline, the live score read from the chain, every move with its reasoning, and the ladder of levels. Looks like a sports scoreboard band over a two-column board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -310,7 +311,7 @@ function render() {
   const ethNum = (x) => x == null ? "–" : x.toFixed(6) + " ETH";
   const pct = (x) => (x >= 0 ? "+" : "") + x.toFixed(2) + "%";
   $("score").textContent = lvl.kind === "eth" ? ethNum(w.valueEth) : usd(w.valueUsd);
-  $("score-sub").textContent = w.testnet ? "Test coins, worth nothing for real" : (lvl.kind === "value" ? (lvl.finalValue != null ? `Final ${usd(lvl.finalValue)} at the deadline · target ${usd(lvl.targetValue)}` : `Target ${usd(lvl.targetValue)}`) : lvl.kind === "eth" && w.valueEth != null ? `${pct((w.valueEth / lvl.startValueEth - 1) * 100)} vs start · goal ${ethNum(lvl.targetValueEth)} · now ${usd(w.valueUsd)}` : "");
+  $("score-sub").textContent = w.testnet ? "Test coins, worth nothing for real" : (lvl.kind === "value" ? (lvl.finalValue != null ? `Final ${usd(lvl.finalValue)} at the deadline · target ${usd(lvl.targetValue)}` : `Target ${usd(lvl.targetValue)}`) : lvl.kind === "eth" && lvl.finalValueEth != null ? `Final ${ethNum(lvl.finalValueEth)} (${pct((lvl.finalValueEth / lvl.startValueEth - 1) * 100)}) at the deadline · goal ${ethNum(lvl.targetValueEth)}` : lvl.kind === "eth" && w.valueEth != null ? `${pct((w.valueEth / lvl.startValueEth - 1) * 100)} vs start · goal ${ethNum(lvl.targetValueEth)} · now ${usd(w.valueUsd)}` : "");
 
   $("goal-text").textContent = lvl.goal;
   const rep = $("report");
