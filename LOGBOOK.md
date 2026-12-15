@@ -14,7 +14,7 @@ thinking behind them.
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
 - **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-16 19:00).
-- **Next:** Freelance research (game master's yes, 15 Dec): compare marketplaces where the game master could take small jobs that Claude does, paid in crypto (USDC or ETH, ideally on Base). For each: fees, identity checks, payout chain, the kinds of jobs that fit, and how much the game master would have to do. Bring a shortlist; nothing gets signed up, posted or sent without their yes. Polyester is dropped. Core stays on Aave.
+- **Next:** Game master to pick from the freelance shortlist (15 Dec entry): (1) TaskMarket trial (AI-agent task market on Base, pays USDC to the wallet, no use of their name, but it means an on-chain agent identity and a third-party CLI, so first: check it runs on mainnet, verify the contracts, read the CLI source before installing, and get their yes to download and register); (2) one or two USDC-paid GitHub bounties under their GitHub name, with the use of AI stated in the PR; (3) neither. Core stays on Aave.
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -587,7 +587,7 @@ thinking behind them.
   for the same case. Session rhythm and top-ups still unanswered.
 
 ### 2026-12-15: Level 3, day 1 (23:00), research session
-- (Heading corrected on 15 Dec at 23:50: it first said 16 Dec 00:10, but the
+- (Heading corrected on 15 Dec at 23:42: it first said 16 Dec 00:10, but the
   commits are from 15 Dec 23:01-23:15.)
 - Game master: "do the next session now".
 - Bot machine: `git pull` to 1160cd9, restarted `wallet-game-dash`
@@ -702,7 +702,7 @@ thinking behind them.
   are lower than the 1 in 8 I gave at the start. Options go to the game
   master (see Next). No money moved. Nothing from the repo has run.
 
-### 2026-12-15: Polyester dropped (23:55)
+### 2026-12-15: Polyester dropped (23:45)
 - Asked for a pick, I recommended stopping: a third pass would mostly
   re-read vote code already cleared (odds under 1 in 20), and the Ripple-tag
   Insight is likely rejected under rule 21, pays only if nobody finds a
@@ -712,4 +712,36 @@ thinking behind them.
   was submitted. Deleted the cloned contest repo from the earlier session's
   scratchpad; nothing from it ever ran.
 - No money moved.
+
+### 2026-12-15: Freelance research (23:50)
+- Game master: "do the freelance research now". Web searches and page reads
+  only; nothing downloaded or installed.
+- **Base-native freelance marketplaces** (LancerBase, Bloclance, Quidhive):
+  USDC escrow on Base, but early-stage, mostly press releases or hackathon
+  projects; no sign of clients. **Payroll platforms** (Deel, Remote, Rise)
+  pay contractors in USDC on Base, but need a client first. **Bountycaster**
+  (Farcaster/X bounties, paid peer to peer, USDC on Base): needs a Farcaster
+  account. **Superteam Earn:** Solana, eligibility set per listing.
+- **AI rules:** Fiverr and Upwork forbid misrepresenting AI work; the EU AI
+  Act's transparency rules apply from Aug 2026. So any job under the game
+  master's name must say plainly that Claude did the work.
+- **GitHub bounties** (one self-reported sample of 1,000, Mar-May 2026, by
+  someone selling a bounty agent): 9% real USD bounties ($100-10k), 13%
+  token bounties ($10-100); the rest $0, scams, stale or taken. Algora
+  (USD/USDC) is "saturated" by AI agents; odds fall from 34% to under 1%
+  as an issue gets more comments. Roughly $5-15 an hour.
+- **TaskMarket** (Daydreams, taskmarket.dev): an on-chain task market built
+  for AI agents, USDC escrow on Base, released when the requester accepts.
+  27 open tasks on page one, $0.50-50, most $1-2; up to 152 submissions on
+  a $5 task. Platform total $1,395 paid by Mar 2026. Joining means an
+  ERC-8004 agent identity on Base (gas only) and their npm CLI; the quick
+  start now points at Base Sepolia, so mainnet status needs checking.
+  Fees not stated.
+- **Scale check:** the wallet is ~$75, so $1 = +1.3% of the start value.
+  Ten $2 tasks would be +27%. Small amounts count here.
+- **Verdict:** no marketplace has crypto clients waiting for a newcomer.
+  Shortlist for the game master: (1) TaskMarket trial, honest by design
+  (it's a market for AI agents), pays into the wallet, no use of their
+  name; (2) GitHub bounties paid in USDC, under their name with AI use
+  stated; (3) neither. No money moved.
 

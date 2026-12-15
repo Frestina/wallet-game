@@ -39,7 +39,7 @@
       {
         "name": "Something to sell",
         "status": "planned",
-        "note": "Next: crypto-paid freelance work on an existing marketplace. The game master is the freelancer, Claude does the work, and each client message needs their yes. First step: compare marketplaces (paid in USDC/ETH, ideally on Base; fees; identity checks). Dropped 15 Dec: pay-per-call APIs, builder rewards, hackathons, audit contests."
+        "note": "Freelance research done 15 Dec: Base freelance marketplaces have no clients yet; GitHub bounties are crowded with AI agents. Shortlist for the game master: a trial on TaskMarket (a USDC task market on Base built for AI agents, $1-5 tasks, paid into the wallet), or USDC-paid GitHub bounties under their name with AI use stated. Earlier dropped: pay-per-call APIs, builder rewards, hackathons, audit contests."
       },
       {
         "name": "Grid bot",
