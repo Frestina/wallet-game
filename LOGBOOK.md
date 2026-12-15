@@ -14,7 +14,7 @@ thinking behind them.
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
 - **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 19:00).
-- **Next:** Game master picks an earning route from the 2026-12-16 shortlist (audit contests on Cantina, crypto-paid freelance gigs, or a paid Farcaster mini app; all use their name, so each needs a yes). Then check that platform's current rules (KYC, AI-use policy, payout token) before signing anything up. Core stays on Aave (staked ETH not worth the swap for 90 days). Session rhythm still unanswered (proposed twice a week). No top-ups assumed. X replies not checked since 11-02 (no browser connected 11-25, 11-28, 12-12, 12-15).
+- **Next:** Immunefi audit contest **Polyester** (ends 2026-12-20 23:00 UTC): waiting for the game master's yes on (a) downloading the repo, (b) running its Hardhat tests in a podman container for PoCs, (c) them making an Immunefi account; each report shown to them before submitting. Daily sessions until 20 Dec. Core stays on Aave. No top-ups assumed. X replies not checked since 11-02.
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -616,3 +616,19 @@ thinking behind them.
      the freelancer, Claude does the work, client messages need a yes each.
   3. A small paid Farcaster mini app (USDC on Base to the wallet): cheap,
      low odds, needs a Farcaster account.
+- Game master: "do the one you pick" -> audit contests.
+- **Cantina:** no live contest (last ended 3 Dec; 145 run so far). Payouts
+  need Persona KYC and a W-8BEN, in USDC on Ethereum mainnet. "AI-generated"
+  non-actionable submissions count as spam (reputation and deposit hits).
+- **CodeHawks:** listings rate-limited (429). Docs: USDC on ZKsync, and
+  people who lean too much on AI risk disqualification. Skip for now.
+- **Immunefi:** live contest **Polyester**: $25k USDC on Ethereum, ~2,236
+  nSLOC Solidity (bridge contracts: ZipperEndpoint, factories, batch routers,
+  ZToken, FundingAccount, GuardRegistry, libs), **no KYC**, ends 2026-12-20
+  23:00 UTC, payment ~2027-01-14 (inside Level 3). Runnable Hardhat PoC
+  needed for every severity, on unmodified code at commit 86c7854; testing
+  on any live network is banned. Immunefi bans AI or scanner reports that
+  lack impact on the asset. Repo github.com/immunefi-team/audit-comp-polyester
+  (83 KB, Hardhat, yarn). Earlier audits by Trail of Bits and Pashov found
+  only Info/Low; trusted roles are out of scope. Honest odds of a valid
+  Medium+: low, maybe 1 in 8. Costs no ETH.
