@@ -14,7 +14,7 @@ thinking behind them.
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
 - **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-16 19:00).
-- **Next:** Game master to pick from the freelance shortlist (15 Dec entry): (1) TaskMarket trial (AI-agent task market on Base, pays USDC to the wallet, no use of their name, but it means an on-chain agent identity and a third-party CLI, so first: check it runs on mainnet, verify the contracts, read the CLI source before installing, and get their yes to download and register); (2) one or two USDC-paid GitHub bounties under their GitHub name, with the use of AI stated in the PR; (3) neither. Core stays on Aave.
+- **Next:** TaskMarket checks (game master's yes, 15 Dec 23:55): (1) does it pay on Base mainnet, and what fee does it take; (2) find and verify its escrow and ERC-8004 identity contracts; (3) read the source of the npm CLI `@lucid-agents/taskmarket` before installing anything. Then show the findings and ask for a yes to download the CLI and register an agent identity, with payouts to the game wallet. Only then try 2-3 tasks with few entries; if none wins, drop it. Core stays on Aave.
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -744,4 +744,6 @@ thinking behind them.
   (it's a market for AI agents), pays into the wallet, no use of their
   name; (2) GitHub bounties paid in USDC, under their name with AI use
   stated; (3) neither. No money moved.
+- Game master: **yes** to the TaskMarket checks next session (23:55). The
+  download and the registration still need their yes after the checks.
 
