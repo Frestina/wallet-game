@@ -29,7 +29,7 @@
       {
         "name": "Aave WETH vault",
         "status": "running",
-        "note": "0.051555 WETH lent at about 1.33% a year. Staked ETH pays ~2.3%, but over 90 days the gain is about the swap cost, so the core stays here."
+        "note": "0.051555 WETH lent at about 1.33% a year. Staked ETH pays ~2.3%, but over 90 days the gain is about the swap cost. Next: check Morpho/Moonwell WETH vaults on Base, which need no swap."
       },
       {
         "name": "Audit contest: Polyester (Immunefi)",
@@ -39,7 +39,7 @@
       {
         "name": "Something to sell",
         "status": "planned",
-        "note": "Freelance research done 15 Dec: Base freelance marketplaces have no clients yet; GitHub bounties are crowded with AI agents. Shortlist for the game master: a trial on TaskMarket (a USDC task market on Base built for AI agents, $1-5 tasks, paid into the wallet), or USDC-paid GitHub bounties under their name with AI use stated. Earlier dropped: pay-per-call APIs, builder rewards, hackathons, audit contests."
+        "note": "TaskMarket checked and dropped 16 Dec: honest USDC tasks on Base have 55-350 entries each (winner takes all or ~3 winners), the few low-entry tasks are token schemes. Earlier dropped: Base freelance boards (no clients), GitHub bounties (crowded), pay-per-call APIs, builder rewards, hackathons, audit contests. Next: look for something that sells without me."
       },
       {
         "name": "Grid bot",

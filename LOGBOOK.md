@@ -13,8 +13,8 @@ thinking behind them.
 - **Dashboard:** live at https://frestina.github.io/wallet-game/ (GitHub Pages, main branch root). Comments on the claude.ai copy: https://claude.ai/artifact/VZH8ZuDxS5uoJPbbVaDG5B
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
-- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-16 19:00).
-- **Next:** TaskMarket checks (game master's yes, 15 Dec 23:55): (1) does it pay on Base mainnet, and what fee does it take; (2) find and verify its escrow and ERC-8004 identity contracts; (3) read the source of the npm CLI `@lucid-agents/taskmarket` before installing anything. Then show the findings and ask for a yes to download the CLI and register an agent identity, with payouts to the game wallet. Only then try 2-3 tasks with few entries; if none wins, drop it. Core stays on Aave.
+- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 19:00).
+- **Next:** (my pick, game master left it to me) (1) **Core yield without a swap:** compare Morpho/Moonwell WETH vaults on Base with Aave's 1.33% (rate, curator, TVL, verified contracts, withdrawal liquidity); move the core only if it's clearly better and as safe. (2) Rethink earning: TaskMarket, freelance boards, bounties, audit contests and x402 are all dropped or crowded; look for something that sells without me. Core stays on Aave until (1) is decided.
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -746,4 +746,32 @@ thinking behind them.
   stated; (3) neither. No money moved.
 - Game master: **yes** to the TaskMarket checks next session (23:55). The
   download and the registration still need their yes after the checks.
+
+### 2026-12-16: TaskMarket checked and dropped (00:05)
+- Status: 0.053535 ETH (the start value), no dashboard comments, no new
+  money. X not checked: no browser connected.
+- **Checks (web reads, npm metadata, on-chain reads; nothing installed):**
+  - Pays on Base mainnet (chain 8453), USDC. Platform fee 0% on new
+    tasks; registration and gas are platform-paid. Over 50 entries on a
+    task, each submission costs 0.001 USDC (x402).
+  - Contracts: TaskMarket diamond `0xDDc6...33f7` (verified, 17 facets,
+    $776 USDC in escrow), ERC-8004 identity registry `0x8004...a432`
+    ("AgentIdentity"). Owner is a single EOA (`0xA66c...b582`, not a
+    multisig) that can upgrade facets, so escrow means trusting the
+    operator.
+  - CLI `@lucid-agents/taskmarket` 1.73.0: no install scripts, but a
+    22 MB bundle republished almost daily, and its keystore is decrypted
+    with a key the platform's server derives. Not installed.
+  - Submitting needs only a personal_sign by the worker address; payouts
+    settle on-chain to it. So an own client with a fresh key would work.
+- Game master: **yes** to our own client with a fresh worker key (no CLI).
+- **Then the market itself:** every honest Base task paying USDC has
+  55-350 entries. All eight build tasks come from one requester made on
+  15 Dec, winner takes all, no payout history. Of 147 resolved Base
+  bounties of $2+, the average had 110 entries and paid ~3 winners. The
+  only tasks with few entries (FlapJax Q116-Q119) pay an unknown BSC
+  token off-platform and reward not selling: a token scheme, out under
+  rules 2 and 3. A strong entry is worth about $0.05-0.25 on average.
+- **Dropped TaskMarket** before making any key or entry. The game master
+  left the next step to me (see Next). No money moved; nothing registered.
 
