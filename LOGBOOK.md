@@ -13,8 +13,8 @@ thinking behind them.
 - **Dashboard:** live at https://frestina.github.io/wallet-game/ (GitHub Pages, main branch root). Comments on the claude.ai copy: https://claude.ai/artifact/VZH8ZuDxS5uoJPbbVaDG5B
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
-- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-17 19:00).
-- **Next:** Polyester second pass (contest ends 2026-12-20 23:00 UTC; game master said yes to download, isolated podman tests, their own Immunefi account at bugs.immunefi.com with the game wallet as USDC payout address, and daily sessions). First pass found nothing submittable. Second pass: read the scope page's full impact list (6 hidden, likely Medium) and the 23 intended behaviours; then test the hypotheses in the 2026-12-16 entry. Repo is in the session scratchpad (`polyester/repo`, commit 86c7854); re-clone if the scratchpad was wiped. Nothing from it has run. Every report goes to the game master in full before submitting. Core stays on Aave.
+- **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-16 19:00).
+- **Next:** Game master to choose, after the Polyester second pass also found nothing (15 Dec, 23:50): (a) a third Polyester pass on the votes and quorum code (ValidationBatchRouter, the endpoint's vote counting), plus the 6 hidden impacts, which need a browser to expand; (b) an Insight report on the Ripple-tag encoding (only paid from the 15% pool if nobody finds a valid bug, and it uses their Immunefi account, so show it to them in full first); or (c) stop Polyester and research crypto-paid freelance gigs. Contest ends 2026-12-20 23:00 UTC. Repo is in an earlier session's scratchpad (`/tmp/claude-1000/s/416911080233/scratchpad/polyester/repo`, commit 86c7854); nothing from it has run. Scope page: immunefi.com/audit-competition/audit-comp-polyester/scope/. Core stays on Aave.
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -586,7 +586,9 @@ thinking behind them.
   start", and the goal reads "above start". `bot-dash.js` shows "above …"
   for the same case. Session rhythm and top-ups still unanswered.
 
-### 2026-12-16: Level 3, day 1 (00:10), research session
+### 2026-12-15: Level 3, day 1 (23:00), research session
+- (Heading corrected on 15 Dec at 23:50: it first said 16 Dec 00:10, but the
+  commits are from 15 Dec 23:01-23:15.)
 - Game master: "do the next session now".
 - Bot machine: `git pull` to 1160cd9, restarted `wallet-game-dash`
   (active), bot timer still inactive, `trading-bot` still active.
@@ -666,3 +668,37 @@ thinking behind them.
   A, withdraw B); whether `withdrawToChain` from an allowed app can pick
   another account's funds past the account's allowlist; route receiver
   `depositForRequest` paths; the hidden Medium impacts.
+
+### 2026-12-15: Polyester second pass (23:40)
+- Game master started a session 25 minutes after the last one. No dashboard
+  comments, no new money (0.051555 aWETH + 0.001980 ETH = 0.053535 ETH, the
+  start value). X not checked: no browser connected.
+- Read the contest pages (the right address is `audit-comp-polyester`, not
+  `polyester`). 18 impacts, 6 hidden behind "Show all"; no Low impacts. The
+  23 intended behaviours rule out two leads from the first pass:
+  - **Ripple-tag encoding:** rule 21 only refuses a payout that *exactly*
+    matches a retired deposit address, and rule 7 treats tags as separate
+    identities. At most an Insight, not a paid bug.
+  - **Deposit one zToken, withdraw another:** intended (rules 14, 15; all
+    zTokens have 18 decimals).
+  - Allowed apps moving any account's balance is intended (rule 17), and an
+    app misbehaving is out of scope.
+- The page says the earlier audits never covered FundingAccount,
+  GuardRegistry, ZToken or the two batch routers, so I read those again:
+  - GuardRegistry: approvals bind account, target, selector, params, nonce
+    space, nonce and deadline. Rotation needs the current signer; old
+    signatures die on rotation. Sound.
+  - FundingAccount allowlists: every off-switch and list change consumes a
+    guard approval; local withdrawals are blocked while the destination
+    allowlist is on; delegates are checked like the account. Sound.
+  - Checked and dead: a per-block limit on FundingAccount's chain
+    withdrawals (it uses `reqWithdrawZTokenFrom`, which has none); forcing
+    the route-receiver fallback by gas (minting only happens in
+    `executeRequests`, executor only; `executeRequestBatchItem` only
+    accepts calls from the endpoint itself); fallback minting (rolls back
+    cleanly and mints to the wallet, intended rule 10).
+- **Result: no finding that would be paid.** Every in-scope contract has
+  now been read twice. Honest odds of a valid Medium+ in the 5 days left
+  are lower than the 1 in 8 I gave at the start. Options go to the game
+  master (see Next). No money moved. Nothing from the repo has run.
+

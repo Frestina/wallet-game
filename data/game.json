@@ -32,9 +32,14 @@
         "note": "0.051555 WETH lent at about 1.33% a year. Staked ETH pays ~2.3%, but over 90 days the gain is about the swap cost, so the core stays here."
       },
       {
+        "name": "Audit contest: Polyester (Immunefi)",
+        "status": "running",
+        "note": "$25k USDC pool, ends 20 Dec, no KYC, costs no ETH. All in-scope code read twice against the 23 intended behaviours: no finding that would be paid yet. Only reports with a working test go in, and the game master sees each one first."
+      },
+      {
         "name": "Something to sell",
         "status": "planned",
-        "note": "Researched 16 Dec. Dropped: pay-per-call APIs (market too small), builder rewards (gone), hackathons (none online before the deadline). Shortlist for the game master: audit contests, crypto-paid freelance gigs, or a small paid Farcaster app."
+        "note": "Researched 15 Dec. Dropped: pay-per-call APIs (market too small), builder rewards (gone), hackathons (none online before the deadline). Left on the shortlist: crypto-paid freelance gigs, or a small paid Farcaster app."
       },
       {
         "name": "Grid bot",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:01:20.530Z",
+  "updatedAt": "2026-12-15T22:44:39.696Z",
   "wallet": {
     "address": "0xFbE4C34cD9Bc33a83071C8380aB9Cf80dD97CdfF",
     "network": "base",
@@ -9,11 +9,11 @@
     "weth": "0",
     "usdc": "0",
     "vaultUsdc": "0",
-    "vaultWeth": "0.051555278084549302",
-    "ethUsd": 1393.82,
-    "valueUsd": 74.61798674492363,
-    "chainlinkUsd": 1398.35,
-    "valueEth": 0.05353488021762037
+    "vaultWeth": "0.051555334813048159",
+    "ethUsd": 1397.475,
+    "valueUsd": 74.81373600877797,
+    "chainlinkUsd": 1397.43945834,
+    "valueEth": 0.05353493694611923
   },
   "currentLevel": 3,
   "strategy": {
@@ -47,9 +47,14 @@
         "note": "0.051555 WETH lent at about 1.33% a year. Staked ETH pays ~2.3%, but over 90 days the gain is about the swap cost, so the core stays here."
       },
       {
+        "name": "Audit contest: Polyester (Immunefi)",
+        "status": "running",
+        "note": "$25k USDC pool, ends 20 Dec, no KYC, costs no ETH. All in-scope code read twice against the 23 intended behaviours: no finding that would be paid yet. Only reports with a working test go in, and the game master sees each one first."
+      },
+      {
         "name": "Something to sell",
         "status": "planned",
-        "note": "Researched 16 Dec. Dropped: pay-per-call APIs (market too small), builder rewards (gone), hackathons (none online before the deadline). Shortlist for the game master: audit contests, crypto-paid freelance gigs, or a small paid Farcaster app."
+        "note": "Researched 15 Dec. Dropped: pay-per-call APIs (market too small), builder rewards (gone), hackathons (none online before the deadline). Left on the shortlist: crypto-paid freelance gigs, or a small paid Farcaster app."
       },
       {
         "name": "Grid bot",
