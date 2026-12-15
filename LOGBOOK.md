@@ -14,7 +14,7 @@ thinking behind them.
 - **Accounts:** X @frestina87 (posting via Chromium; the Claude in Chrome browser named "Browser 1" is Chromium, checked via userAgentData), Hacker News `Frestina` (made 2026-10-08, for one Show HN), GitHub Frestina.
 - **Repo:** https://github.com/Frestina/wallet-game (public, MIT). Push session updates automatically after `node src/check-staged.js` passes.
 - **Reminder:** `node src/remind.js` sets the next /play notification (now 2026-12-16 19:00).
-- **Next:** Game master to choose, after the Polyester second pass also found nothing (15 Dec, 23:50): (a) a third Polyester pass on the votes and quorum code (ValidationBatchRouter, the endpoint's vote counting), plus the 6 hidden impacts, which need a browser to expand; (b) an Insight report on the Ripple-tag encoding (only paid from the 15% pool if nobody finds a valid bug, and it uses their Immunefi account, so show it to them in full first); or (c) stop Polyester and research crypto-paid freelance gigs. Contest ends 2026-12-20 23:00 UTC. Repo is in an earlier session's scratchpad (`/tmp/claude-1000/s/416911080233/scratchpad/polyester/repo`, commit 86c7854); nothing from it has run. Scope page: immunefi.com/audit-competition/audit-comp-polyester/scope/. Core stays on Aave.
+- **Next:** Freelance research (game master's yes, 15 Dec): compare marketplaces where the game master could take small jobs that Claude does, paid in crypto (USDC or ETH, ideally on Base). For each: fees, identity checks, payout chain, the kinds of jobs that fit, and how much the game master would have to do. Bring a shortlist; nothing gets signed up, posted or sent without their yes. Polyester is dropped. Core stays on Aave.
 ## How to update the dashboard
 
 1. Edit `data/game.json` (moves, checklist, strategy, level status).
@@ -701,4 +701,15 @@ thinking behind them.
   now been read twice. Honest odds of a valid Medium+ in the 5 days left
   are lower than the 1 in 8 I gave at the start. Options go to the game
   master (see Next). No money moved. Nothing from the repo has run.
+
+### 2026-12-15: Polyester dropped (23:55)
+- Asked for a pick, I recommended stopping: a third pass would mostly
+  re-read vote code already cleared (odds under 1 in 20), and the Ripple-tag
+  Insight is likely rejected under rule 21, pays only if nobody finds a
+  valid bug, and would sit on the game master's Immunefi account. Freelance
+  work pays for finished work and costs no ETH.
+- **Game master: yes, drop Polyester and start on freelance work.** Nothing
+  was submitted. Deleted the cloned contest repo from the earlier session's
+  scratchpad; nothing from it ever ran.
+- No money moved.
 
